@@ -1,1 +1,300 @@
-<p>pagos-list works!</p>
+<div class="pagos-container">
+
+  <!-- ENCABEZADO -->
+  <div class="header">
+
+    <div>
+      <h1>Gestión de Pagos</h1>
+      <p>Consulta y control de los pagos registrados.</p>
+    </div>
+
+    <button
+      class="btn-primary"
+      type="button"
+      (click)="abrirFormulario()"
+    >
+      + Registrar pago
+    </button>
+
+  </div>
+
+
+  <!-- MENSAJE DE ÉXITO -->
+  @if (mensajeExito) {
+
+    <div class="mensaje exito">
+      {{ mensajeExito }}
+    </div>
+
+  }
+
+
+  <!-- FORMULARIO -->
+  @if (mostrarFormulario) {
+
+    <div class="formulario-container">
+
+      <div class="formulario-header">
+
+        <div>
+          <h2>Registrar pago</h2>
+          <p>Ingrese la información del pago realizado.</p>
+        </div>
+
+        <button
+          type="button"
+          class="btn-cerrar"
+          (click)="cerrarFormulario()"
+          [disabled]="guardando"
+        >
+          ✕
+        </button>
+
+      </div>
+
+
+      <!-- ERROR DEL FORMULARIO -->
+      @if (mensajeFormulario) {
+
+        <div class="mensaje error">
+          {{ mensajeFormulario }}
+        </div>
+
+      }
+
+
+      <form (ngSubmit)="registrarPago()">
+
+        <div class="form-grid">
+
+          <!-- CUOTA -->
+          <div class="campo">
+
+            <label for="cuotaId">
+              ID de cuota
+            </label>
+
+            <input
+              id="cuotaId"
+              type="number"
+              name="cuotaId"
+              min="1"
+              [(ngModel)]="nuevoPago.cuotaId"
+              placeholder="Ej. 1"
+              required
+            />
+
+          </div>
+
+
+          <!-- FECHA -->
+          <div class="campo">
+
+            <label for="fechaPago">
+              Fecha de pago
+            </label>
+
+            <input
+              id="fechaPago"
+              type="date"
+              name="fechaPago"
+              [(ngModel)]="nuevoPago.fechaPago"
+              required
+            />
+
+          </div>
+
+
+          <!-- MONTO -->
+          <div class="campo">
+
+            <label for="montoPagado">
+              Monto pagado
+            </label>
+
+            <input
+              id="montoPagado"
+              type="number"
+              name="montoPagado"
+              min="0.01"
+              step="0.01"
+              [(ngModel)]="nuevoPago.montoPagado"
+              placeholder="0.00"
+              required
+            />
+
+          </div>
+
+
+          <!-- MÉTODO -->
+          <div class="campo">
+
+            <label for="metodoPago">
+              Método de pago
+            </label>
+
+            <select
+              id="metodoPago"
+              name="metodoPago"
+              [(ngModel)]="nuevoPago.metodoPago"
+              required
+            >
+
+              <option value="EFECTIVO">
+                Efectivo
+              </option>
+
+              <option value="TRANSFERENCIA">
+                Transferencia
+              </option>
+
+              <option value="DEPOSITO">
+                Depósito
+              </option>
+
+              <option value="TARJETA">
+                Tarjeta
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <!-- BOTONES -->
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="btn-secondary"
+            (click)="cerrarFormulario()"
+            [disabled]="guardando"
+          >
+            Cancelar
+          </button>
+
+
+          <button
+            type="submit"
+            class="btn-primary"
+            [disabled]="guardando"
+          >
+
+            @if (guardando) {
+              Registrando...
+            } @else {
+              Registrar pago
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  }
+
+
+  <!-- CARGANDO -->
+  @if (cargando) {
+
+    <div class="mensaje">
+      Cargando pagos...
+    </div>
+
+  }
+
+
+  <!-- ERROR -->
+  @if (error) {
+
+    <div class="mensaje error">
+      {{ error }}
+    </div>
+
+  }
+
+
+  <!-- LISTADO -->
+  @if (!cargando && !error) {
+
+    @if (pagos.length === 0) {
+
+      <div class="mensaje">
+        No existen pagos registrados.
+      </div>
+
+    } @else {
+
+      <div class="tabla-container">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Cuota</th>
+              <th>Fecha de pago</th>
+              <th>Monto</th>
+              <th>Método de pago</th>
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            @for (pago of pagos; track pago.id) {
+
+              <tr>
+
+                <td>
+                  #{{ pago.id }}
+                </td>
+
+                <td>
+                  {{ obtenerNombreCliente(pago) }}
+                </td>
+
+                <td>
+                  Cuota
+                  {{ pago.cuota?.numeroCuota ?? pago.cuotaId }}
+                </td>
+
+                <td>
+                  {{ pago.fechaPago | date:'dd/MM/yyyy' }}
+                </td>
+
+                <td class="monto">
+                  ${{ pago.montoPagado | number:'1.2-2' }}
+                </td>
+
+                <td>
+
+                  <span class="metodo">
+                    {{ pago.metodoPago }}
+                  </span>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+  }
+
+</div>s

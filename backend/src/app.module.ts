@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { ClientesModule } from './clientes/clientes.module';
 import { CuotasModule } from './cuotas/cuotas.module';
 import { PrestamosModule } from './prestamos/prestamos.module';
+import { PagosModule } from './pagos/pagos.module';
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { PrestamosModule } from './prestamos/prestamos.module';
     ClientesModule,
     PrestamosModule,
     CuotasModule,
+    PagosModule,
   ],
   controllers: [AppController],
   providers: [AppService],

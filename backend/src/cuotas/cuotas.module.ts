@@ -12,5 +12,6 @@ import { CuotaRepository } from './repositories/cuota.repository';
   imports: [TypeOrmModule.forFeature([Cuota, Prestamo])],
   controllers: [CuotasController],
   providers: [CuotasService, CuotaRepository, PrestamoRepository],
+  exports: [CuotaRepository],
 })
 export class CuotasModule {}
